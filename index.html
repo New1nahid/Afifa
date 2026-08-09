@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jara!</title>
+    <!-- Beautiful Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #1a0b2e, #4b194f);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            padding: 20px;
+            z-index: 10;
+        }
+        /* Countdown Styles */
+        #countdown-screen {
+            display: block;
+            animation: fadeIn 2s ease-in;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff9a9e;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+        .time-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .label {
+            font-size: 0.9rem;
+            display: block;
+            color: #fecfef;
+            font-weight: 300;
+        }
+
+        /* Wish Screen Styles */
+        #wish-screen {
+            display: none; /* Hidden at first */
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #wish-screen.show {
+            display: block;
+            transform: scale(1);
+            opacity: 1;
+        }
+        .wish-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff758c;
+            text-shadow: 0 0 20px rgba(255, 117, 140, 0.6);
+            margin-bottom: 20px;
+        }
+        .wish-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #f8f9fa;
+        }
+        .signature {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            color: #ff9a9e;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 600px) {
+            .timer { font-size: 1.8rem; gap: 10px; }
+            .wish-title { font-size: 3rem; }
+            .wish-message { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- COUNTDOWN SCREEN -->
+        <div id="countdown-screen">
+            <h1>Waiting for a Special Moment... ⏳</h1>
+            <div class="timer">
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <span class="label">Seconds</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIRTHDAY WISH SCREEN (HIDDEN INITIALLY) -->
+        <div id="wish-screen">
+            <h1 class="wish-title">Happy 17th Birthday, <br> Afifa Afrin Jara! 🎉</h1>
+            <p class="wish-message">
+                Happy Birthday to the most beautiful girl! 🌟 <br>
+                Today is your special day, and I want to see that gorgeous smile on your face. May all your dreams come true and may this year bring you endless happiness. <br>
+                Always stay happy and keep smiling, my dear Jara. ❤️
+            </p>
+            <div class="signature">- With all my love, Nahid</div>
+        </div>
+    </div>
+
+    <script>
+        // Set target date for 10th August 2026, 00:00:00 (Bangladesh Time GMT+6)
+        const targetDate = new Date("August 10, 2026 00:00:00 GMT+0600").getTime();
+
+        const countdownFunction = setInterval(function() {
+            // Get current time
+            const now = new Date().getTime();
+            
+            // Find the distance between now and target date
+            const distance = targetDate - now;
+            
+            // Time calculations for hours, minutes and seconds
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Display the result
+            if(distance > 0) {
+                document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+            }
+            
+            // If the count down is over, show the wish and fire confetti!
+            if (distance <= 0) {
+                clearInterval(countdownFunction);
+                
+                // Hide Countdown, Show Wish
+                document.getElementById("countdown-screen").style.display = "none";
+                const wishScreen = document.getElementById("wish-screen");
+                wishScreen.style.display = "block";
+                
+                // Small delay to trigger the CSS transition
+                setTimeout(() => {
+                    wishScreen.classList.add("show");
+                }, 100);
+
+                // Trigger Confetti effect
+                fireConfetti();
+            }
+        }, 1000);
+
+        // Confetti Function for a magical effect
+        function fireConfetti() {
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                // Since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
